@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive SaaS product pricing cards with Monthly and Yearly billing toggle, highlighted Popular plan, and accessible hover transitions.">
+  <title>Responsive Product Pricing Cards</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="pricing-section" aria-labelledby="pricing-heading">
+      <header class="pricing-header">
+        <p class="pricing-eyebrow">Flexible SaaS Plans</p>
+        <h2 id="pricing-heading" class="pricing-title">Simple, transparent pricing</h2>
+        <p class="pricing-subtitle">
+          Pick the plan that fits your workflow today and switch or scale anytime. Save 20% with yearly billing.
+        </p>
+
+        <div class="billing-toggle" role="group" aria-label="Billing cycle">
+          <button
+            type="button"
+            id="monthly-btn"
+            class="toggle-btn active"
+            aria-pressed="true"
+            data-period="monthly"
+          >
+            Monthly
+          </button>
+          <button
+            type="button"
+            id="yearly-btn"
+            class="toggle-btn"
+            aria-pressed="false"
+            data-period="yearly"
+          >
+            Yearly <span class="discount-pill">Save 20%</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="pricing-grid">
+        <!-- Starter Plan -->
+        <article class="card" aria-labelledby="plan-starter">
+          <div class="card-header">
+            <h3 id="plan-starter" class="plan-name">Starter</h3>
+            <p class="plan-tagline">Essential tools for solo builders launching their first project.</p>
+          </div>
+
+          <div class="price-block">
+            <p class="price-row">
+              <span class="currency" aria-hidden="true">$</span>
+              <span class="price-amount" data-monthly="15" data-yearly="144">15</span>
+              <span class="price-unit" data-monthly="per month" data-yearly="per year">per month</span>
+            </p>
+            <p
+              class="billing-note"
+              data-monthly="Billed monthly &middot; Cancel anytime"
+              data-yearly="Billed annually &middot; Save $36 a year"
+            >
+              Billed monthly &middot; Cancel anytime
+            </p>
+          </div>
+
+          <ul class="feature-list">
+            <li>Up to 3 active workspaces</li>
+            <li>10 GB encrypted cloud storage</li>
+            <li>Weekly automated backups</li>
+            <li>Standard analytics dashboard</li>
+            <li>Email support within 24 hours</li>
+          </ul>
+
+          <button type="button" class="cta-btn cta-btn--secondary" data-plan="Starter">
+            Start with Starter
+          </button>
+        </article>
+
+        <!-- Pro Plan (Popular) -->
+        <article class="card card--popular" aria-labelledby="plan-pro">
+          <span class="card-ribbon card-ribbon--popular">Popular</span>
+
+          <div class="card-header">
+            <h3 id="plan-pro" class="plan-name">Pro</h3>
+            <p class="plan-tagline">Everything growing teams need for faster shipping and automation.</p>
+          </div>
+
+          <div class="price-block">
+            <p class="price-row">
+              <span class="currency" aria-hidden="true">$</span>
+              <span class="price-amount" data-monthly="35" data-yearly="336">35</span>
+              <span class="price-unit" data-monthly="per month" data-yearly="per year">per month</span>
+            </p>
+            <p
+              class="billing-note"
+              data-monthly="Billed monthly &middot; Cancel anytime"
+              data-yearly="Billed annually &middot; Save $84 a year"
+            >
+              Billed monthly &middot; Cancel anytime
+            </p>
+          </div>
+
+          <ul class="feature-list">
+            <li>Unlimited active workspaces</li>
+            <li>100 GB encrypted cloud storage</li>
+            <li>Daily automated backups &amp; restore</li>
+            <li>Custom workflow automations</li>
+            <li>Priority chat &amp; email support</li>
+          </ul>
+
+          <button type="button" class="cta-btn cta-btn--primary" data-plan="Pro">
+            Choose Pro Plan
+          </button>
+        </article>
+
+        <!-- Team Plan (Best Value) -->
+        <article class="card card--value" aria-labelledby="plan-team">
+          <span class="card-ribbon card-ribbon--value">Best Value</span>
+
+          <div class="card-header">
+            <h3 id="plan-team" class="plan-name">Team</h3>
+            <p class="plan-tagline">Built for multi-team organizations needing shared controls and scale.</p>
+          </div>
+
+          <div class="price-block">
+            <p class="price-row">
+              <span class="currency" aria-hidden="true">$</span>
+              <span class="price-amount" data-monthly="75" data-yearly="720">75</span>
+              <span class="price-unit" data-monthly="per month" data-yearly="per year">per month</span>
+            </p>
+            <p
+              class="billing-note"
+              data-monthly="Billed monthly &middot; Cancel anytime"
+              data-yearly="Billed annually &middot; Save $180 a year"
+            >
+              Billed monthly &middot; Cancel anytime
+            </p>
+          </div>
+
+          <ul class="feature-list">
+            <li>Up to 25 team seats included</li>
+            <li>1 TB shared cloud storage</li>
+            <li>Role-based permissions &amp; audit log</li>
+            <li>Single sign-on (SSO) &amp; SAML</li>
+            <li>Dedicated onboarding specialist</li>
+          </ul>
+
+          <button type="button" class="cta-btn cta-btn--secondary" data-plan="Team">
+            Get Team Plan
+          </button>
+        </article>
+      </div>
+
+      <p id="selection-status" class="selection-status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
